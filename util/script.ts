@@ -24,12 +24,19 @@ export function teleportStyle(
 }
 
 export function createScriptIdIframe(): JQuery<HTMLIFrameElement> {
+<<<<<<< HEAD
   // 追加随机注释，避免浏览器缓存相同 srcdoc 导致 load 事件不触发
   const uniqueSrcdoc = iframe_srcdoc + `\n<!-- ${Date.now()}_${Math.random().toString(36).slice(2)} -->`;
   return $(`<iframe>`).attr({
     script_id: getScriptId(),
     frameborder: 0,
     srcdoc: uniqueSrcdoc,
+=======
+  return $(`<iframe>`).attr({
+    script_id: getScriptId(),
+    frameborder: 0,
+    srcdoc: iframe_srcdoc,
+>>>>>>> dad016e2cc207bf2c1b828b30b83f1a7d13469fb
   }) as JQuery<HTMLIFrameElement>;
 }
 
